@@ -82,6 +82,8 @@ runs:
 
     - name: 🔧 Fetch magiskboot and avbtool
       shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
         TC="$HOME/toolchains"
@@ -94,7 +96,10 @@ runs:
 
         if [[ ! -x "$TC/magiskboot" ]]; then
           echo "📥 Fetching magiskboot..."
-          APK_URL="$(curl -fsSL --retry 5 --retry-delay 3 https://api.github.com/repos/topjohnwu/Magisk/releases/latest \
+          APK_URL="$(curl -fsSL --retry 5 --retry-delay 3 \
+            -H "Authorization: Bearer ${GH_TOKEN:?GH_TOKEN is required}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/topjohnwu/Magisk/releases/latest \
             | grep -oE 'https://[^\"]+\.apk' | head -n1)"
           test -n "$APK_URL"
           wget -q "$APK_URL" -O "$TC/magisk.apk"
