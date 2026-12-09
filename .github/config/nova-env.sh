@@ -8,7 +8,7 @@
 
 # ── Project ───────────────────────────────────────────────
 KERNEL_NAME="NovaKernel"
-OS="OneUI"
+OS="AOSP"
 
 # ── Toolchain ─────────────────────────────────────────────
 CLANG_VERSION="clang-clang-r614150"
@@ -32,9 +32,9 @@ AK3_BANNER_URL="https://raw.githubusercontent.com/OmarAlsmehan/AnyKernel3/refs/h
 DTB_NAME="yupik.dtb"
 
 # ── Per-device: defconfig ─────────────────────────────────
-DEFCONFIG_A73XQ="a73xq_defconfig"
-DEFCONFIG_A52SXQ="a52sxq_defconfig"
-DEFCONFIG_M52XQ="m52xq_defconfig"
+DEFCONFIG_A73XQ="lineage-a73xq_defconfig"
+DEFCONFIG_A52SXQ="lineage-a52sxq_defconfig"
+DEFCONFIG_M52XQ="lineage-m52xq_defconfig"
 
 # ── Per-device: image folder name ─────────────────────────
 DEVICE_IMAGE_A73XQ="A73"
@@ -43,7 +43,7 @@ DEVICE_IMAGE_M52XQ="M52"
 
 # ── Per-device: stock kernel image URL ────────────────────
 STOCK_IMAGE_URL_A73XQ="https://github.com/nicodotgit/proprietary_vendor_samsung_a73xq/releases/download/A736BXXSAGZA1_ODM/A736BXXSAGZA1_kernel.tar"
-STOCK_IMAGE_URL_A52SXQ="https://github.com/UN1CA/proprietary_vendor_samsung_sm7325/releases/download/A528NKSS7GYI1_KOO_OKR/A528NKSS7GYI1_kernel.tar"
+STOCK_IMAGE_URL_A52SXQ="https://github.com/RisenID/proprietary_vendor_samsung_a52sxq/releases/download/A528BXXUAGXK8_BTU/A528BXXUAGXK8_kernel.tar"
 STOCK_IMAGE_URL_M52XQ="https://github.com/Mesa-Labs-Archive/proprietary_vendor_samsung_m52xq/releases/download/M526BXXS4CWL2_ZTO/M526BXXS4CWL2_kernel.tar"
 
 # Resolves DEVICE_IMAGE / DEFCONFIG / STOCK_IMAGE_URL for the given
